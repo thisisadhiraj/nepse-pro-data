@@ -1,0 +1,24 @@
+name: Update Nepse Pro Feeds
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 feedparser
+      - run: python scraper.py
+      - run: |
+          git config user.name "NepsePro Bot"
+          git config user.email "bot@infogiant.com"
+          git add data/*.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update NEPSE data" && git push)
