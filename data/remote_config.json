@@ -1,0 +1,7 @@
+{
+  "merolagani_url": "https://merolagani.com",
+  "table_selector": "table.table-hover",
+  "polling_interval_ms": 15000,
+  "market_open_hour": 11,
+  "market_close_hour": 15
+}
